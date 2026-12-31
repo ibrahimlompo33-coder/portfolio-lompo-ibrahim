@@ -1,25 +1,14 @@
-# Design System — Portfolio Ibrahim Lompo
-*(Spécification type Stitch / Figma — appliquée directement dans le code)*
+# Design — Portfolio Ibrahim Lompo
+*(Généré avec Google Stitch : projet « Geomatician Professional Portfolio Website », design system « Ouaga Carto — Ibrahim Lompo », appliqué dans le code. Aucune information modifiée : contenu restauré à l’identique.)*
 
-## Direction
-Portfolio géospatial haut de gamme : fond nuit cartographique (`#060D14`), grille de coordonnées,
-courbes de niveau SVG, accent cyan cartographique (`#18B7D6`), accent émeraude (`#2EE6A8`),
-texte clair. Sensation : console SIG / atlas numérique — sobre, technique, crédible.
+## Direction (sobre, type Google)
+- Fond blanc / surface claire `#F5F8F8`, texte encre `#14201F`, accent teal plat `#0B5E57` — **aucun dégradé**, aucun glow, aucune animation tape-à-l’œil.
+- Cartes blanches, bordures fines `#D9E2E0`, rayon 12px, ombres quasi nulles, grands espaces blancs.
+- Typographie Inter ; titres nets, hiérarchie H1/H2/H3 propre.
 
-## Tokens
-- `--bg:#060D14; --bg2:#0A1622; --card:#0D1C2A; --line:rgba(148,197,221,.16)`
-- `--cyan:#18B7D6; --cyan2:#4DD7F7; --green:#2EE6A8; --sand:#E8C97A`
-- `--text:#EAF4F8; --muted:#9DB4C0`
-- Fonts : `Sora` (titres), `Inter` (texte), `JetBrains Mono` (coordonnées/chiffres)
-- Rayon : 18–24px cartes, 999px pills ; ombres douces ; grille 1200px, padding section 96px
+## Sections (contenu inchangé)
+Accueil (bio, CV, stats) · À propos · Services · Projets (4 plugins QGIS officiels + WebSIG Ouaga-GIS/Doutchi-GIS) · Expertise (compétences, outils, cloud, dev web, certifications détaillées, langues) · Parcours (expérience, bénévolat, recherche, formation) · Contact (coordonnées + formulaire).
 
-## Composants
-Header flottant · Hero carte (photo + panneau coordonnées Ouagadougou 12.3714°N, 1.5197°O) ·
-Bandeau services défilant · Stats · À propos · Services (6 cartes) · Plugins QGIS (4) ·
-WebSIG (2 captures) · Expertise (3 colonnes) · Parcours (timeline) · Recherche (3 cartes) ·
-Contact (coordonnées + formulaire API) · Footer.
-
-## Règles
-H1 unique, H2/H3 ordonnés, JSON-LD Person/WebSite/ProfessionalService, GA4 `G-JEQGQX0KQG`,
-canonical `https://lompo-ibrahim.vercel.app/`, images lazy + alt descriptifs, aucun contenu inventé.
+## SEO conservé
+Title/canonical `https://lompo-ibrahim.vercel.app/`, OG/Twitter, JSON-LD Person+WebSite+ProfessionalService, GA4 `G-JEQGQX0KQG`, sitemap/robots.
 Mention plugins : « 30 000+ téléchargements (déclaré par Ibrahim Lompo, décembre 2026) ».
