@@ -1,5 +1,8 @@
 # Portfolio LOMPO Ibrahim · Géomaticien & Développeur WebSIG
 
+Site en ligne : https://lompo-ibrahim.vercel.app · Services : https://lompo-ibrahim.vercel.app/services
+LinkedIn : https://www.linkedin.com/in/ibrahim-lompo-438a7421a · Plugins QGIS : https://plugins.qgis.org/search/?q=lompo
+
 Portfolio en ligne (page unique) présentant le profil professionnel de **LOMPO Ibrahim**, géomaticien et développeur WebSIG, spécialisé en télédétection, analyse spatiale, SIG, machine learning et développement d'outils géomatiques.
 
 ## Sections
