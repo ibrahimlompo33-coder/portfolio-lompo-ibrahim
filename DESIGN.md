@@ -11,4 +11,4 @@ Accueil (bio, CV, stats) · À propos · Services · Projets (4 plugins QGIS off
 
 ## SEO conservé
 Title/canonical `https://lompo-ibrahim.vercel.app/`, OG/Twitter, JSON-LD Person+WebSite+ProfessionalService, GA4 `G-JEQGQX0KQG`, sitemap/robots.
-Mention plugins : « 30 000+ téléchargements (déclaré par Ibrahim Lompo, décembre 2026) ».
+Mention plugins : « 30 000+ téléchargements ».
