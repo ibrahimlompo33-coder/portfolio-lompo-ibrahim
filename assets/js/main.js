@@ -1,97 +1,40 @@
-function showTab(name){
-  document.querySelectorAll('[data-tab-panel]').forEach(function(sec){
-    sec.classList.toggle('hidden', sec.id !== 'tab-' + name);
-  });
-  document.querySelectorAll('.nav-btn').forEach(function(btn){
-    var active = btn.getAttribute('data-path') === name;
-    btn.classList.toggle('text-primary', active);
-    btn.classList.toggle('font-semibold', active);
-    btn.classList.toggle('text-on-surface-variant', !active);
-    btn.setAttribute('aria-current', active ? 'page' : 'false');
-  });
-  window.scrollTo({top:0, behavior:'smooth'});
-}
+(function () {
+  var btn = document.getElementById('menuBtn');
+  var links = document.getElementById('navLinks');
+  if (btn && links) btn.addEventListener('click', function () { links.classList.toggle('open'); });
 
-function setFormStatus(msg, kind){
-  var el = document.getElementById('form-status');
-  if(!el) return;
-  el.textContent = msg;
-  el.classList.remove('hidden');
-  el.classList.toggle('bg-emerald-50', kind === 'ok');
-  el.classList.toggle('text-emerald-700', kind === 'ok');
-  el.classList.toggle('bg-red-50', kind === 'error');
-  el.classList.toggle('text-red-700', kind === 'error');
-}
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll('.reveal').forEach(function (el) { if (io) io.observe(el); else el.classList.add('in'); });
 
-function setSubmitBusy(busy){
-  var btn = document.getElementById('cf-submit');
-  if(!btn) return;
-  btn.disabled = busy;
-  btn.style.opacity = busy ? '0.6' : '1';
-}
-
-function whatsappFallback(name, email, type, budget, message){
-  var txt = 'Bonjour Ibrahim, je vous contacte depuis votre portfolio.' +
-    '\nNom : ' + name + '\nEmail : ' + email + '\nProjet : ' + (type || 'non precise') +
-    '\nBudget : ' + (budget || 'non precise') + '\n\n' + message;
-  return 'https://wa.me/22664095443?text=' + encodeURIComponent(txt);
-}
-
-function sendRequest(e){
-  e.preventDefault();
-  var form = document.getElementById('contact-form');
-  if(!form) return false;
-
-  var name = (document.getElementById('cf-name').value || '').trim();
-  var email = (document.getElementById('cf-email').value || '').trim();
-  var projectType = (document.getElementById('cf-project').value || '').trim();
-  var budget = (document.getElementById('cf-budget').value || '').trim();
-  var message = (document.getElementById('cf-message').value || '').trim();
-  var company = (document.getElementById('cf-company').value || '').trim();
-
-  if(!name || !message || !email){
-    setFormStatus('Merci de remplir le nom, l\'e-mail et le message.', 'error');
-    return false;
+  function setStatus(msg, kind) {
+    var el = document.getElementById('form-status'); if (!el) return;
+    el.textContent = msg; el.className = ''; el.classList.add(kind);
   }
-
-  setSubmitBusy(true);
-  setFormStatus('Envoi en cours...', 'ok');
-
-  fetch('/api/project-request', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: name, email: email, message: message, projectType: projectType, budget: budget, company: company })
-  }).then(function(r){
-    return r.json().then(function(d){ return { ok: r.ok && d && d.ok, status: r.status }; });
-  }).then(function(res){
-    if(res.ok){
-      form.reset();
-      setFormStatus('Demande envoyee. Je vous reponds sous 48 h.', 'ok');
-    } else {
-      setSubmitBusy(false);
-      var link = whatsappFallback(name, email, projectType, budget, message);
-      setFormStatus('Envoi indisponible. Reessayer ou me-ecrire directement :', 'error');
-      var el = document.getElementById('form-status');
-      var a = document.createElement('a');
-      a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.className = 'ml-1 underline font-bold';
-      a.textContent = 'Envoyer via WhatsApp';
-      el.appendChild(a);
-    }
-  }).catch(function(){
-    setSubmitBusy(false);
-    var link = whatsappFallback(name, email, projectType, budget, message);
-    setFormStatus('Connexion impossible. Reessayer ou me-ecrire directement :', 'error');
-    var el = document.getElementById('form-status');
-    var a = document.createElement('a');
-    a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.className = 'ml-1 underline font-bold';
-    a.textContent = 'Envoyer via WhatsApp';
-    el.appendChild(a);
+  function whatsappFallback(n, e2, t, b, m) {
+    var txt = 'Bonjour Ibrahim, je vous contacte depuis votre portfolio.\nNom : ' + n + '\nEmail : ' + e2 + '\nProjet : ' + (t || 'non précisé') + '\nBudget : ' + (b || 'non précisé') + '\n\n' + m;
+    return 'https://wa.me/22664095443?text=' + encodeURIComponent(txt);
+  }
+  var form = document.getElementById('contact-form');
+  if (form) form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var g = function (id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
+    var name = g('cf-name'), email = g('cf-email'), type = g('cf-project'), budget = g('cf-budget'), message = g('cf-message'), company = g('cf-company');
+    if (!name || !email || !message) { setStatus('Merci de remplir le nom, l\'e-mail et le message.', 'error'); return; }
+    var btnSub = document.getElementById('cf-submit'); if (btnSub) { btnSub.disabled = true; btnSub.textContent = 'Envoi en cours…'; }
+    setStatus('Envoi en cours…', 'ok');
+    fetch('/api/project-request', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, message: message, projectType: type, budget: budget, company: company })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && d.ok }; }); })
+      .then(function (res) {
+        if (btnSub) { btnSub.disabled = false; btnSub.textContent = 'Envoyer la demande'; }
+        if (res.ok) { form.reset(); setStatus('Demande envoyée. Je vous réponds sous 48 h.', 'ok'); }
+        else { setStatus('Envoi indisponible — écrivez-moi directement ou via WhatsApp : ' + whatsappFallback(name, email, type, budget, message), 'error'); }
+      }).catch(function () {
+        if (btnSub) { btnSub.disabled = false; btnSub.textContent = 'Envoyer la demande'; }
+        setStatus('Connexion impossible — écrivez-moi directement ou via WhatsApp : ' + whatsappFallback(name, email, type, budget, message), 'error');
+      });
   });
-
-  return false;
-}
-
-// État initial
-showTab('accueil');
+})();
