@@ -1,8 +1,8 @@
-# Design — Portfolio Ibrahim Lompo
-*(Généré avec Google Stitch : projet « Geomatician Professional Portfolio Website », design system « Ouaga Carto — Ibrahim Lompo », appliqué dans le code. Aucune information modifiée : contenu restauré à l’identique.)*
+# Design · Portfolio Ibrahim Lompo
+*(Généré avec Google Stitch : projet « Geomatician Professional Portfolio Website », design system « Ouaga Carto · Ibrahim Lompo », appliqué dans le code. Aucune information modifiée : contenu restauré à l’identique.)*
 
 ## Direction (sobre, type Google)
-- Fond blanc / surface claire `#F5F8F8`, texte encre `#14201F`, accent teal plat `#0B5E57` — **aucun dégradé**, aucun glow, aucune animation tape-à-l’œil.
+- Fond blanc / surface claire `#F5F8F8`, texte encre `#14201F`, accent teal plat `#0B5E57` · **aucun dégradé**, aucun glow, aucune animation tape-à-l’œil.
 - Cartes blanches, bordures fines `#D9E2E0`, rayon 12px, ombres quasi nulles, grands espaces blancs.
 - Typographie Inter ; titres nets, hiérarchie H1/H2/H3 propre.
 

@@ -82,10 +82,10 @@
       .then(function (res) {
         if (btnSub) { btnSub.disabled = false; btnSub.textContent = 'Envoyer la demande'; }
         if (res.ok) { form.reset(); setStatus('Demande envoyée. Je vous réponds sous 48 h.', 'ok'); }
-        else { setStatus('Envoi indisponible — écrivez-moi directement ou via WhatsApp : ' + whatsappFallback(name, email, type, budget, message), 'error'); }
+        else { setStatus('Envoi indisponible : écrivez-moi directement ou via WhatsApp : ' + whatsappFallback(name, email, type, budget, message), 'error'); }
       }).catch(function () {
         if (btnSub) { btnSub.disabled = false; btnSub.textContent = 'Envoyer la demande'; }
-        setStatus('Connexion impossible — écrivez-moi directement ou via WhatsApp : ' + whatsappFallback(name, email, type, budget, message), 'error');
+        setStatus('Connexion impossible : écrivez-moi directement ou via WhatsApp : ' + whatsappFallback(name, email, type, budget, message), 'error');
       });
   });
 })();

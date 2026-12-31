@@ -1,20 +1,20 @@
-# Portfolio LOMPO Ibrahim — Géomaticien & Développeur WebSIG
+# Portfolio LOMPO Ibrahim · Géomaticien & Développeur WebSIG
 
 Portfolio en ligne (page unique) présentant le profil professionnel de **LOMPO Ibrahim**, géomaticien et développeur WebSIG, spécialisé en télédétection, analyse spatiale, SIG, machine learning et développement d'outils géomatiques.
 
 ## Sections
 
-- **Accueil** — présentation, bouton de téléchargement du CV, liens de contact
-- **Projets** — plugins QGIS publiés sur le dépôt officiel et plateformes WebGIS déployées en production
-- **Expertise** — compétences, outils & logiciels, certifications et formations
-- **Parcours** — expérience professionnelle, engagement associatif, recherche et formation
-- **Contact** — formulaire qui ouvre le client mail avec un message pré-rempli (aucun serveur requis)
+- **Accueil** à présentation, bouton de téléchargement du CV, liens de contact
+- **Projets** · plugins QGIS publiés sur le dépôt officiel et plateformes WebGIS déployées en production
+- **Expertise** · compétences, outils & logiciels, certifications et formations
+- **Parcours** · expérience professionnelle, engagement associatif, recherche et formation
+- **Contact** · formulaire qui ouvre le client mail avec un message pré-rempli (aucun serveur requis)
 
 ## Technologies
 
 - HTML5 sémantique
 - CSS3 + Tailwind CSS (via CDN)
-- JavaScript vanilla — navigation par onglets, formulaire de contact, état actif de la navigation
+- JavaScript vanilla · navigation par onglets, formulaire de contact, état actif de la navigation
 - Material Symbols et Google Fonts (Montserrat / Inter)
 
 ## Structure du projet
