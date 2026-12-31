@@ -38,6 +38,8 @@
 <link rel="stylesheet" href="assets/css/style.css"/>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
 
 <header class="site">
   <div class="wrap nav">
@@ -50,7 +52,19 @@
   </div>
 </header>
 
-<main>
+<nav class="toc" aria-label="Sommaire de la page">
+  <div class="wrap toc-in">
+    <a href="#accueil" data-spy="accueil">Accueil</a>
+    <a href="#a-propos" data-spy="a-propos">À propos</a>
+    <a href="#services" data-spy="services">Services</a>
+    <a href="#projets" data-spy="projets">Projets</a>
+    <a href="#expertise" data-spy="expertise">Expertise</a>
+    <a href="#parcours" data-spy="parcours">Parcours</a>
+    <a href="#contact" data-spy="contact">Contact</a>
+  </div>
+</nav>
+
+<main id="contenu">
 <!-- ACCUEIL -->
 <section class="wrap hero" id="accueil">
   <div>
@@ -87,7 +101,7 @@
   </div>
   <div class="about">
     <div>
-      <p class="kicker">À propos</p>
+      <p class="kicker"><span class="num">01</span>À propos</p>
       <h2 class="sec" style="font-size:30px">Ibrahim Lompo — Géomaticien à Ouagadougou</h2>
       <p style="color:var(--muted);margin:0">Je suis <strong style="color:var(--ink)">Ibrahim Lompo</strong>, géomaticien basé à Ouagadougou (Burkina Faso). Je travaille sur la cartographie SIG, la télédétection, les bases de données spatiales (PostgreSQL/PostGIS), les plateformes WebSIG et l’automatisation géospatiale (Python, GeoPandas). Je développe aussi des plugins QGIS publiés sur le dépôt officiel.</p>
     </div>
@@ -102,7 +116,7 @@
 
 <!-- SERVICES -->
 <section class="block alt" id="services"><div class="wrap">
-  <p class="kicker">Services</p>
+  <p class="kicker"><span class="num">02</span>Services</p>
   <h2 class="sec">Services géospatiaux</h2>
   <p class="sub">J’accompagne les projets qui ont besoin de données spatiales fiables, de cartes claires et d’outils SIG utiles — à Ouagadougou, au Burkina Faso et à distance. <a href="services.html">Page Services détaillée →</a></p>
   <div class="grid3">
@@ -117,27 +131,32 @@
 
 <!-- PROJETS -->
 <section class="block" id="projets"><div class="wrap">
-  <p class="kicker">Réalisations</p>
-  <h2 class="sec">Plugins QGIS (dépôt officiel)</h2>
+  <p class="kicker"><span class="num">03</span>Réalisations</p>
+  <h2 class="sec" id="proj-plugins-h">Plugins QGIS (dépôt officiel)</h2>
   <p class="sub">4 plugins QGIS publiés sur le dépôt officiel QGIS Python Plugins Repository. <strong style="color:var(--ink)">30 000+ téléchargements (déclaré par Ibrahim Lompo, décembre 2026).</strong> <a href="https://plugins.qgis.org/search/?q=lompo" target="_blank" rel="noopener noreferrer">Voir tous les plugins sur plugins.qgis.org →</a></p>
+  <div class="filters" role="group" aria-label="Filtrer les projets">
+    <button type="button" data-filter="all" aria-pressed="true">Tous</button>
+    <button type="button" data-filter="plugins" aria-pressed="false">Plugins QGIS</button>
+    <button type="button" data-filter="websig" aria-pressed="false">WebSIG</button>
+  </div>
   <div class="grid2">
-    <article class="card"><span class="tag">Dépôt officiel QGIS</span><h3>GEE Extractor</h3><p>Extraction directe dans QGIS des jeux de données Google Earth Engine (Sentinel-2, Landsat, SRTM, MODIS NDVI, Global Forest Change) par emprise de couche vectorielle.</p><p class="kv"><b>Rôle :</b> conception et développement · <b>Stack :</b> Python, QGIS, Google Earth Engine</p><a class="more" href="https://plugins.qgis.org/plugins/GoogleEarthEngineExtractor/" target="_blank" rel="noopener noreferrer">Fiche officielle →</a></article>
-    <article class="card"><span class="tag">Dépôt officiel QGIS</span><h3>GeoRaster Tools</h3><p>Vectorisation raster, indices spectraux (NDVI/EVI/SAVI/NDWI/MNDWI/NDBI/NBR), analyse du terrain, statistiques zonales, classification K-Means et forêt aléatoire.</p><p class="kv"><b>Rôle :</b> conception et développement · <b>Stack :</b> Python, QGIS, traitement raster</p><a class="more" href="https://plugins.qgis.org/plugins/GeoRaster_Tools/" target="_blank" rel="noopener noreferrer">Fiche officielle →</a></article>
-    <article class="card"><span class="tag">Dépôt officiel QGIS</span><h3>KoboToolbox FieldBridge</h3><p>Import des données d’enquête terrain KoboToolbox et ODK Central en couches vectorielles QGIS (géopoint, géotrace, géoforme), synchronisation incrémentale.</p><p class="kv"><b>Rôle :</b> conception et développement · <b>Stack :</b> Python, QGIS, API KoboToolbox/ODK Central</p><a class="more" href="https://plugins.qgis.org/search/?q=KoboToolbox+FieldBridge" target="_blank" rel="noopener noreferrer">Fiche officielle →</a></article>
-    <article class="card"><span class="tag">Dépôt officiel QGIS</span><h3>VecCore</h3><p>Boîte à outils vectorielle : géoréférencement, jointures, nettoyage, calculs, statistiques, reprojection, export et automatisation pour les couches vectorielles QGIS.</p><p class="kv"><b>Rôle :</b> conception et développement · <b>Stack :</b> Python, QGIS, traitement vectoriel</p><a class="more" href="https://plugins.qgis.org/search/?q=VecCore" target="_blank" rel="noopener noreferrer">Fiche officielle →</a></article>
+    <article class="card" data-cat="plugins"><span class="tag">Dépôt officiel QGIS</span><h3>GEE Extractor</h3><p>Extraction directe dans QGIS des jeux de données Google Earth Engine (Sentinel-2, Landsat, SRTM, MODIS NDVI, Global Forest Change) par emprise de couche vectorielle.</p><p class="kv"><b>Rôle :</b> conception et développement · <b>Stack :</b> Python, QGIS, Google Earth Engine</p><a class="more" href="https://plugins.qgis.org/plugins/GoogleEarthEngineExtractor/" target="_blank" rel="noopener noreferrer">Fiche officielle →</a></article>
+    <article class="card" data-cat="plugins"><span class="tag">Dépôt officiel QGIS</span><h3>GeoRaster Tools</h3><p>Vectorisation raster, indices spectraux (NDVI/EVI/SAVI/NDWI/MNDWI/NDBI/NBR), analyse du terrain, statistiques zonales, classification K-Means et forêt aléatoire.</p><p class="kv"><b>Rôle :</b> conception et développement · <b>Stack :</b> Python, QGIS, traitement raster</p><a class="more" href="https://plugins.qgis.org/plugins/GeoRaster_Tools/" target="_blank" rel="noopener noreferrer">Fiche officielle →</a></article>
+    <article class="card" data-cat="plugins"><span class="tag">Dépôt officiel QGIS</span><h3>KoboToolbox FieldBridge</h3><p>Import des données d’enquête terrain KoboToolbox et ODK Central en couches vectorielles QGIS (géopoint, géotrace, géoforme), synchronisation incrémentale.</p><p class="kv"><b>Rôle :</b> conception et développement · <b>Stack :</b> Python, QGIS, API KoboToolbox/ODK Central</p><a class="more" href="https://plugins.qgis.org/search/?q=KoboToolbox+FieldBridge" target="_blank" rel="noopener noreferrer">Fiche officielle →</a></article>
+    <article class="card" data-cat="plugins"><span class="tag">Dépôt officiel QGIS</span><h3>VecCore</h3><p>Boîte à outils vectorielle : géoréférencement, jointures, nettoyage, calculs, statistiques, reprojection, export et automatisation pour les couches vectorielles QGIS.</p><p class="kv"><b>Rôle :</b> conception et développement · <b>Stack :</b> Python, QGIS, traitement vectoriel</p><a class="more" href="https://plugins.qgis.org/search/?q=VecCore" target="_blank" rel="noopener noreferrer">Fiche officielle →</a></article>
   </div>
 
-  <h2 class="sec" style="margin-top:60px">Plateformes WebSIG</h2>
+  <h2 class="sec" style="margin-top:60px" id="proj-websig-h">Plateformes WebSIG</h2>
   <p class="sub">Applications web de cartographie déployées en production.</p>
   <div class="grid2">
-    <article class="card">
+    <article class="card" data-cat="websig">
       <div class="shot"><a href="https://ouaga-gis.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/ouaga-gis-preview.jpg" alt="Capture de la plateforme WebSIG Ouagadougou (Ouaga-GIS) développée par Ibrahim Lompo" width="1280" height="800" loading="lazy" decoding="async"/></a></div>
       <span class="tag">En production</span><h3>WebSIG Ouagadougou (Ouaga-GIS)</h3>
       <p>Plateforme SIG web de cartographie et d’exploration de données spatiales.</p>
       <p class="kv"><b>Problème :</b> rendre les données spatiales urbaines consultables et exploitables en ligne · <b>Solution :</b> application WebSIG de cartographie, exploration et extraction de données spatiales · <b>Rôle :</b> conception et développement · <b>Stack :</b> WebSIG (Leaflet), JavaScript, Vercel · <b>Résultat :</b> plateforme en ligne, déployée en production.</p>
       <a class="more" href="https://ouaga-gis.vercel.app/" target="_blank" rel="noopener noreferrer">Ouvrir le projet →</a>
     </article>
-    <article class="card">
+    <article class="card" data-cat="websig">
       <div class="shot"><a href="https://doutchi-gis.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/doutchi-gis-preview.jpg" alt="Capture de la plateforme WebSIG Doutchi GIS développée par Ibrahim Lompo" width="1280" height="800" loading="lazy" decoding="async"/></a></div>
       <span class="tag">En production</span><h3>Doutchi GIS</h3>
       <p>Plateforme SIG web de cartographie et d’exploration de données spatiales.</p>
@@ -146,8 +165,8 @@
     </article>
   </div>
 
-  <h2 class="sec" style="margin-top:60px">Autres travaux géospatiaux</h2>
-  <div class="panel"><ul>
+  <h2 class="sec" style="margin-top:60px" id="proj-other-h">Autres travaux géospatiaux</h2>
+  <div class="panel" data-cat="other" id="proj-other"><ul>
     <li>Cartes thématiques et supports cartographiques pour l’analyse et la décision.</li>
     <li>Analyse spatiale / réseau et modélisation d’accessibilité.</li>
     <li>Conception et gestion de bases de données spatiales PostgreSQL/PostGIS.</li>
@@ -158,7 +177,7 @@
 
 <!-- EXPERTISE -->
 <section class="block alt" id="expertise"><div class="wrap">
-  <p class="kicker">Expertise</p>
+  <p class="kicker"><span class="num">04</span>Expertise</p>
   <h2 class="sec">Expertise</h2>
   <p class="sub">Compétences, outils, cloud &amp; langages, développement web, certifications et langues.</p>
   <div class="grid2">
@@ -232,7 +251,7 @@
 
 <!-- PARCOURS -->
 <section class="block" id="parcours"><div class="wrap">
-  <p class="kicker">Parcours</p>
+  <p class="kicker"><span class="num">05</span>Parcours</p>
   <h2 class="sec">Parcours</h2>
 
   <h3 style="font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin:26px 0 6px">Expérience professionnelle</h3>
@@ -271,7 +290,7 @@
 
 <!-- CONTACT -->
 <section class="block alt" id="contact"><div class="wrap">
-  <p class="kicker">Travaillons ensemble</p>
+  <p class="kicker"><span class="num">06</span>Travaillons ensemble</p>
   <h2 class="sec">Me contacter</h2>
   <p class="sub">Besoin d’un géomaticien pour un projet SIG, télédétection, WebSIG, PostGIS ou collecte terrain ? Écrivez-moi — je réponds sous 48 h.</p>
   <div class="contact-grid">
@@ -305,6 +324,7 @@
   <span>© 2026 Ibrahim Lompo — Géomaticien à Ouagadougou, Burkina Faso.</span>
   <span>12.3714° N · 1.5197° O · <a href="https://lompo-ibrahim.vercel.app/">lompo-ibrahim.vercel.app</a></span>
 </div></footer>
+<button id="toTop" aria-label="Retour en haut de page" title="Retour en haut">↑</button>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

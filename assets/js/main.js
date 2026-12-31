@@ -1,13 +1,64 @@
 (function () {
-  var btn = document.getElementById('menuBtn');
-  var links = document.getElementById('navLinks');
-  if (btn && links) btn.addEventListener('click', function () { links.classList.toggle('open'); });
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 }) : null;
-  document.querySelectorAll('.reveal').forEach(function (el) { if (io) io.observe(el); else el.classList.add('in'); });
+  /* Menu mobile */
+  var btn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
+  if (btn && links) {
+    btn.addEventListener('click', function () { links.classList.toggle('open'); });
+    links.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { links.classList.remove('open'); }); });
+  }
 
+  /* Progression de lecture + ombre header + retour en haut */
+  var bar = document.getElementById('progress'), header = document.querySelector('header.site'), toTop = document.getElementById('toTop');
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    if (header) header.classList.toggle('scrolled', y > 8);
+    if (toTop) toTop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
+
+  /* Scrollspy : section active dans le header + sommaire */
+  var spyIds = ['accueil', 'a-propos', 'services', 'projets', 'expertise', 'parcours', 'contact'];
+  var spyObs = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var id = e.target.id;
+      document.querySelectorAll('[data-spy]').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-spy') === id); });
+      if (links) links.querySelectorAll('a').forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' }) : null;
+  if (spyObs) spyIds.forEach(function (id) { var el = document.getElementById(id); if (el) spyObs.observe(el); });
+
+  /* Révélation douce des blocs (désactivée si reduced-motion) */
+  if (!reduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.card, .panel, .stat, .hero-side, .tl').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  }
+
+  /* Filtre des projets : Tous / Plugins QGIS / WebSIG */
+  var fBtns = document.querySelectorAll('.filters button');
+  var heads = { plugins: document.getElementById('proj-plugins-h'), websig: document.getElementById('proj-websig-h'), other: document.getElementById('proj-other-h') };
+  function setFilter(f) {
+    fBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === f)); });
+    document.querySelectorAll('[data-cat]').forEach(function (el) {
+      var show = (f === 'all') || (el.getAttribute('data-cat') === f);
+      el.style.display = show ? '' : 'none';
+    });
+    if (heads.plugins) heads.plugins.style.display = (f === 'all' || f === 'plugins') ? '' : 'none';
+    if (heads.websig) heads.websig.style.display = (f === 'all' || f === 'websig') ? '' : 'none';
+    if (heads.other) heads.other.style.display = (f === 'all') ? '' : 'none';
+  }
+  fBtns.forEach(function (b) { b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); }); });
+
+  /* Formulaire de contact (inchangé : API + repli WhatsApp) */
   function setStatus(msg, kind) {
     var el = document.getElementById('form-status'); if (!el) return;
     el.textContent = msg; el.className = ''; el.classList.add(kind);
