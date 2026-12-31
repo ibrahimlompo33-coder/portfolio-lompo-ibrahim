@@ -159,3 +159,7 @@ details[open ] summary::after{content:"−"}
 .hero-side{position:sticky;top:150px}
 @media (max-width:920px){.hero-side{position:static}.toc{display:none}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.socials a svg{width:18px;height:18px;fill:currentColor;display:block}
+.ico svg{width:21px;height:21px;display:block}
+.ico svg.fill{fill:currentColor}
+.ico svg.line{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
