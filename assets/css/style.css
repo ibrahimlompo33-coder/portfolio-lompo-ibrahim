@@ -163,3 +163,45 @@ details[open ] summary::after{content:"−"}
 .ico svg{width:21px;height:21px;display:block}
 .ico svg.fill{fill:currentColor}
 .ico svg.line{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Responsive max ===== */
+body{overflow-x:hidden}
+section.block{padding:clamp(52px,8vw,88px) 0}
+.hero{padding:clamp(44px,7vw,84px) 0 clamp(40px,6vw,64px)}
+.btn{min-height:44px}
+.c-row span:last-child{overflow-wrap:anywhere}
+@media (max-width:1100px){
+  .hero{gap:36px}
+  .grid3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:920px){
+  .hero-side{text-align:center}
+  .hero-side .photo{margin:0 auto}
+  .hero-side .cta-row{justify-content:center}
+  .socials a{width:44px;height:44px;min-width:44px}
+  nav.links a{padding:12px 4px}
+  .panel .timeline{margin-left:14px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:16px}
+  .stat b{font-size:24px}
+  .brand small{display:none}
+  .nav{height:60px}
+  .cta-row .btn{flex:1 1 140px}
+  .hero-side .cta-row .btn{flex:1 1 140px}
+  .filters{display:flex;flex-wrap:wrap}
+  .filters button{flex:1 1 auto}
+  .card,.panel{padding:20px}
+  .shot img{height:180px}
+  details summary{padding:6px 0}
+  footer .wrap{flex-direction:column}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .hero h1{font-size:34px}
+  .socials a{width:46px;height:46px;min-width:46px}
+  input,select,textarea{font-size:16px}
+}
